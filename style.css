@@ -1,0 +1,220 @@
+/* Сброс стилей */
+body { height: 200vh; }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+/* Цветовая палитра */
+:root {
+    --dark-green: #2e4d2f;
+    --beige: #f5f0e1;
+    --brown: #8b5e3c;
+}
+
+/* Шапка */
+header {
+    background-color: var(--dark-green);
+    color: var(--beige);
+    padding: 40px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 1.2rem;
+}
+
+/* Навигация */
+nav {
+    background-color: var(--brown);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    justify-content: center;
+}
+
+nav ul li a {
+    display: block;
+    padding: 15px 25px;
+    color: var(--beige);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav ul li a:hover {
+    background-color: #a67c52;
+}
+
+/* Основной контент */
+main {
+    display: flex;
+    gap: 20px;
+    padding: 30px 20px;
+    background-color: var(--beige);
+}
+
+/* Секция с статьями */
+.content-area {
+    flex: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+article {
+    background-color: #fff8f0;
+    padding: 20px;
+    border-left: 5px solid var(--dark-green);
+    border-radius: 8px;
+}
+
+article h2 {
+    color: var(--dark-green);
+    margin-bottom: 10px;
+}
+
+/* Боковая колонка */
+aside {
+    flex: 1;
+    background-color: #f0e7db;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+aside h2 {
+    color: var(--dark-green);
+    margin-bottom: 10px;
+}
+
+aside ul li {
+    margin-bottom: 10px;
+}
+
+/* Подвал */
+footer {
+    background-color: var(--dark-green);
+    color: var(--beige);
+    text-align: center;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+/* Медиазапрос для мобильных устройств */
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    main {
+        flex-direction: column;
+    }
+
+    aside {
+        order: -1;
+        margin-bottom: 20px;
+    }
+}
+.hidden {
+    display: none !important;
+}
+
+/* Стиль для кнопки загрузки */
+#load-new-images {
+    background: #10b981;
+}
+
+#load-new-images:hover {
+    background: #059669;
+}
+
+#load-new-images:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+/* Поддержка тёмной темы (Tailwind dark mode) */
+body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Глобальные цвета для body (адаптируй под твои элементы) */
+body.dark {
+    background-color: #1a1a1a;
+    color: #ffffff;
+}
+
+/* Применяем к карточкам, aside, nav, footer (добавь dark: в Tailwind или !important) */
+.review-item, .course-card, article, .accordion-item, aside, nav ul, footer {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark .review-item, body.dark .course-card, body.dark article, body.dark .accordion-item, body.dark aside, body.dark nav ul, body.dark footer {
+    background-color: #2a2a2a !important;
+    color: #ffffff !important;
+    border-color: #444 !important;
+}
+
+body.dark .text-gray-700 { color: #e5e7eb !important; }
+body.dark .text-gray-800 { color: #f9fafb !important; }
+/* Тёмная тема (адаптация под твои цвета) */
+body.dark {
+    background-color: #1f2937; /* Тёмно-серый/зелёный фон */
+    color: #f9fafb; /* Светлый текст */
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Nav и header/footer (коричневый в dark) */
+body.dark nav ul, body.dark header, body.dark footer {
+    background-color: #4a5568 !important; /* Тёмно-коричневый */
+    color: #f7fafc !important; /* Светлый текст */
+}
+
+/* Карточки и aside (тёмные) */
+body.dark .bg-white, body.dark aside, body.dark article, body.dark .review-item {
+    background-color: #2d3748 !important; /* Тёмно-серый */
+    border-color: #4a5568 !important; /* Тёмная граница */
+    color: #e2e8f0 !important; /* Светлый текст */
+}
+
+body.dark .text-gray-700, body.dark .text-gray-800 {
+    color: #e2e8f0 !important; /* Светлый для серого текста */
+}
+
+body.dark .text-blue-600 {
+    color: #63b3ed !important; /* Светло-синий для акцентов */
+}
+
+/* Галерея (фото затемнены в dark) */
+body.dark .gallery-item {
+    filter: brightness(0.8); /* Затемнение фото */
+}
+
+/* Аккордеон (тёмный) */
+body.dark .accordion-title {
+    background: #4a5568 !important;
+    color: #f7fafc !important;
+}
+
+body.dark .accordion-content {
+    color: #e2e8f0 !important;
+}
+
+/* Кнопки фильтров (адаптация hover) */
+body.dark .filter-btn {
+    background: #4a5568 !important;
+    color: #e2e8f0 !important;
+}
+
+body.dark .filter-btn:hover {
+    background: #2d3748 !important;
+}
+
